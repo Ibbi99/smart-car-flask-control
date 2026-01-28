@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Car Control</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+  <div class="controls">
+    <button onclick="sendCommand('forward')">↑</button>
+    <button onclick="sendCommand('left')">←</button>
+    <button onclick="sendCommand('stop')">■</button>
+    <button onclick="sendCommand('right')">→</button>
+    <button onclick="sendCommand('backward')">↓</button>
+  </div>
+
+  <div class="video-container">
+    <img src="{{ video_stream_url }}" alt="Live Stream">
+  </div>
+
+  <div class="camera-controls">
+    <button onclick="sendCommand('servo_up')">Cam ↑</button>
+    <button onclick="sendCommand('servo_left')">Cam ←</button>
+    <button onclick="sendCommand('servo_right')">Cam →</button>
+    <button onclick="sendCommand('servo_down')">Cam ↓</button>
+  </div>
+</div>
+
+<p class="keyboard-hint">
+  Drive: W A S D / Arrows | Stop: Space | Camera: I J K L
+</p>
+
+<script src="{{ url_for('static', filename='controls.js') }}"></script>
+</body>
+</html>
